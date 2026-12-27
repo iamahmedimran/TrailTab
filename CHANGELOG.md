@@ -10,3 +10,6 @@
 - Optional cash, card and bank transfer.
 - Visual PDF report and compact overall balance sheet.
 - Offline trip/member management, expense splitting, settlement and backup/restore.
+
+## 1.8
+- Fix payment history layout; add currency search and percentage splitting.
