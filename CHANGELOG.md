@@ -1,3 +1,8 @@
+## v1.9
+- Search inside currency dropdown; all 120 choices shown initially.
+- Android Back confirmation at home.
+- Persistent light and dark appearance.
+
 # Changelog
 
 ## 1.7 (version code 8)
@@ -13,3 +18,5 @@
 
 ## 1.8
 - Fix payment history layout; add currency search and percentage splitting.
+
+V1.9 appearance revision: two choices (Light, Dark); embedded offline developer portrait.

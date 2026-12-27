@@ -26,10 +26,10 @@ def align(b,n=4):
 A='Landroid/app/Activity;'; M='Lcom/trailtab/app/MainActivity;'; B='Landroid/os/Bundle;'; W='Landroid/webkit/WebView;'; C='Landroid/content/Context;'; T='Landroid/webkit/WebSettings;'; V='Landroid/view/View;'; STR='Ljava/lang/String;'
 WIN='Landroid/view/Window;'; CH='Landroid/webkit/WebChromeClient;'; F='Landroid/widget/FrameLayout;'
 I='Landroid/content/Intent;'; R='Landroid/content/ContentResolver;'; U='Landroid/net/Uri;'; O='Ljava/io/OutputStream;'; BA='[B'; B64='Landroid/util/Base64;'; JS='Landroid/webkit/JavascriptInterface;'; TO='Landroid/widget/Toast;'; CS='Ljava/lang/CharSequence;'
-fields=[(M,'pendingPdf',BA)]
-extra_strings=['TrailTabNative','android.intent.action.CREATE_DOCUMENT','android.intent.category.OPENABLE','application/pdf','android.intent.extra.TITLE','Receipt saved','Unable to save receipt. Please try again.']
+fields=[(M,'pendingPdf',BA),(M,'webView',W)]
+extra_strings=['androidBack()','TrailTabNative','android.intent.action.CREATE_DOCUMENT','android.intent.category.OPENABLE','application/pdf','android.intent.extra.TITLE','Receipt saved','Unable to save receipt. Please try again.']
 methods=[
-(A,'<init>','V',()),(M,'<init>','V',()),(A,'onCreate','V',(B,)),(M,'onCreate','V',(B,)),
+(A,'finish','V',()),(M,'exitApp','V',()),(M,'onBackPressed','V',()),(W,'evaluateJavascript','V',(STR,'Landroid/webkit/ValueCallback;')),(A,'<init>','V',()),(M,'<init>','V',()),(A,'onCreate','V',(B,)),(M,'onCreate','V',(B,)),
 (A,'requestWindowFeature','Z',('I',)),(W,'<init>','V',(C,)),(W,'getSettings',T,()),
 (T,'setJavaScriptEnabled','V',('Z',)),(T,'setDomStorageEnabled','V',('Z',)),
 (T,'setAllowFileAccess','V',('Z',)),(T,'setAllowContentAccess','V',('Z',)),(T,'setAllowFileAccessFromFileURLs','V',('Z',)),(T,'setAllowUniversalAccessFromFileURLs','V',('Z',)),(T,'setBlockNetworkLoads','V',('Z',)),
@@ -85,6 +85,7 @@ def make_dex():
  i += [0x0114,0xffff,0xffff]
  i += inv(0x6e,ins_method(WIN,'setNavigationBarColor','V','I'),0,1)
  i += [0x0022,ti[W]]+inv(0x70,ins_method(W,'<init>','V',C),0,3)
+ i += [0x305b,fi[(M,'webView',W)]]
  i += [0x0122,ti[CH]]+inv(0x70,ins_method(CH,'<init>','V'),1)+inv(0x6e,ins_method(W,'setWebChromeClient','V',CH),0,1)
  i += inv(0x6e,ins_method(W,'getSettings',T),0)+[0x010c,0x1212]
  i += inv(0x6e,ins_method(T,'setJavaScriptEnabled','V','Z'),1,2)
@@ -134,13 +135,15 @@ def make_dex():
  handler=len(x);x += [0x000d]+toast_code('Unable to save receipt. Please try again.')+[0x0012,0x405b,fi[(M,'pendingPdf',BA)],0x000e]
  for pos in branches:x[pos+1]=(end-pos)&0xffff
  result=code(x,8,4,4,(start,stop,handler))
- maps.append((0x2001,4,ctor))
+ back=code([0x3054,fi[(M,'webView',W)],0x011a,si['androidBack()'],0x0212]+inv(0x6e,ins_method(W,'evaluateJavascript','V',STR,'Landroid/webkit/ValueCallback;'),0,1,2)+[0x000e],4,1,3)
+ exitcode=code(inv(0x6e,ins_method(A,'finish','V'),0)+[0x000e],1,1,1)
+ maps.append((0x2001,6,ctor))
  # Runtime method annotation: @android.webkit.JavascriptInterface
  an=len(b);b+=b'\x01'+leb(ti[JS])+leb(0);maps.append((0x2004,1,an));align(b)
  aset=len(b);b+=pack(1,an);maps.append((0x1003,1,aset))
- adir=len(b);b+=pack(0,0,1,0,mi[ins_method(M,'saveReceipt','V',STR,STR)],aset);maps.append((0x2006,1,adir))
- cd=len(b);b+=bytes([0,1,1,3])+leb(0)+leb(2)+leb(mi[ins_method(M,'<init>','V')])+leb(0x10001)+leb(ctor)
- vm=sorted([(mi[ins_method(M,'onCreate','V',B)],4,on),(mi[ins_method(M,'onActivityResult','V','I','I',I)],4,result),(mi[ins_method(M,'saveReceipt','V',STR,STR)],1,save)])
+ adir=len(b);b+=pack(0,0,2,0)+b''.join(pack(mid,aset) for mid in sorted([mi[ins_method(M,'saveReceipt','V',STR,STR)],mi[ins_method(M,'exitApp','V')]]));maps.append((0x2006,1,adir))
+ cd=len(b);b+=bytes([0,2,1,5])+leb(0)+leb(2)+leb(1)+leb(2)+leb(mi[ins_method(M,'<init>','V')])+leb(0x10001)+leb(ctor)
+ vm=sorted([(mi[ins_method(M,'onBackPressed','V')],1,back),(mi[ins_method(M,'exitApp','V')],1,exitcode),(mi[ins_method(M,'onCreate','V',B)],4,on),(mi[ins_method(M,'onActivityResult','V','I','I',I)],4,result),(mi[ins_method(M,'saveReceipt','V',STR,STR)],1,save)])
  prev=0
  for mid,flags,off in vm:b+=leb(mid-prev)+leb(flags)+leb(off);prev=mid
  maps.append((0x2000,1,cd));align(b);mapoff=len(b);maps.append((0x1000,1,mapoff));maps.sort(key=lambda m:m[2])
@@ -157,8 +160,8 @@ def make_dex():
 # Binary AndroidManifest XML, with framework attribute resource-map entries.
 def manifest():
  uri='http://schemas.android.com/apk/res/android'
- attrs={'label':0x01010001,'icon':0x01010002,'name':0x01010003,'exported':0x01010010,'configChanges':0x0101001f,'minSdkVersion':0x0101020c,'targetSdkVersion':0x01010270,'versionCode':0x0101021b,'versionName':0x0101021c,'allowBackup':0x01010280,'usesCleartextTraffic':0x010104ec}
- ss=list(attrs)+['android',uri,'manifest','package','com.trailtab.app','1.8','uses-sdk','application','TrailTab','activity','com.trailtab.app.MainActivity','intent-filter','action','android.intent.action.MAIN','category','android.intent.category.LAUNCHER']
+ attrs={'label':0x01010001,'icon':0x01010002,'name':0x01010003,'exported':0x01010010,'configChanges':0x0101001f,'minSdkVersion':0x0101020c,'targetSdkVersion':0x01010270,'versionCode':0x0101021b,'versionName':0x0101021c,'allowBackup':0x01010280,'usesCleartextTraffic':0x010104ec,'enableOnBackInvokedCallback':0x0101066c}
+ ss=list(attrs)+['android',uri,'manifest','package','com.trailtab.app','1.9','uses-sdk','application','TrailTab','activity','com.trailtab.app.MainActivity','intent-filter','action','android.intent.action.MAIN','category','android.intent.category.LAUNCHER']
  idx={s:i for i,s in enumerate(ss)};nil=0xffffffff
  def ix(s):return nil if s is None else idx[s]
  def chunk(t,hs,body):return S.pack('<HHI',t,hs,8+len(body))+body
@@ -174,7 +177,7 @@ def manifest():
   return pack(ix(ns),ix(name),ix(val) if typ==3 else nil)+S.pack('<HBBI',8,0,typ,ix(val) if typ==3 else val)
  def st(tag,aa=[]):return node(0x102,pack(nil,ix(tag))+S.pack('<HHHHHH',20,20,len(aa),0,0,0)+b''.join(aa))
  def en(tag):return node(0x103,pack(nil,ix(tag)))
- body=sp+rm+ns(0x100)+st('manifest',[att('package',3,'com.trailtab.app',None),att('versionCode',16,9),att('versionName',3,'1.8')])+st('uses-sdk',[att('minSdkVersion',16,23),att('targetSdkVersion',16,36)])+en('uses-sdk')+st('application',[att('label',3,'TrailTab'),att('icon',1,0x7f010000),att('allowBackup',18,0),att('usesCleartextTraffic',18,0)])+st('activity',[att('name',3,'com.trailtab.app.MainActivity'),att('exported',18,0xffffffff),att('configChanges',17,0x480)])+st('intent-filter')+st('action',[att('name',3,'android.intent.action.MAIN')])+en('action')+st('category',[att('name',3,'android.intent.category.LAUNCHER')])+en('category')+en('intent-filter')+en('activity')+en('application')+en('manifest')+ns(0x101)
+ body=sp+rm+ns(0x100)+st('manifest',[att('package',3,'com.trailtab.app',None),att('versionCode',16,10),att('versionName',3,'1.9')])+st('uses-sdk',[att('minSdkVersion',16,23),att('targetSdkVersion',16,36)])+en('uses-sdk')+st('application',[att('label',3,'TrailTab'),att('icon',1,0x7f010000),att('allowBackup',18,0),att('usesCleartextTraffic',18,0),att('enableOnBackInvokedCallback',18,0)])+st('activity',[att('name',3,'com.trailtab.app.MainActivity'),att('exported',18,0xffffffff),att('configChanges',17,0x480)])+st('intent-filter')+st('action',[att('name',3,'android.intent.action.MAIN')])+en('action')+st('category',[att('name',3,'android.intent.category.LAUNCHER')])+en('category')+en('intent-filter')+en('activity')+en('application')+en('manifest')+ns(0x101)
  return chunk(3,8,body)
 def resource_table():
  def ch(t,hs,body):return S.pack('<HHI',t,hs,len(body)+8)+body

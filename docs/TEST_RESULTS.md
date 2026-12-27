@@ -19,3 +19,8 @@
 The generated development certificate is self-signed; jarsigner emitted trust-chain and timestamp warnings. The signature verification itself succeeded. This is not official Android packaging certification, an independent security audit or evidence of Play approval.
 
 Re-run the tests using the README instructions. The CI workflow has been supplied but has not yet run on GitHub. Native Android UI, storage access and PDF save picker require the manual acceptance tests.
+
+## v1.9
+Eight Node regression suites passed. APK custom v2 signature and ZIP/DEX integrity checks passed; AAB JAR signature verified. Browser navigation blocked by environment policy; real Android and official Bundletool validation pending.
+
+Final Light/Dark and portrait revision: eight Node suites rerun successfully (TZ=Asia/Dhaka); APK custom verifier and AAB jarsigner passed; both packaged HTML files match source. Physical device and Bundletool not tested.

@@ -3,8 +3,8 @@ import pathlib, zipfile, subprocess, tempfile, secrets, os, sys
 import build
 P=pathlib.Path(__file__).resolve().parent
 APP='com.trailtab.app'
-VERSION='1.8'
-CODE=9
+VERSION='1.9'
+CODE=10
 URI='http://schemas.android.com/apk/res/android'
 
 def varint(n):
@@ -17,7 +17,7 @@ def m(field,data):
     if isinstance(data,str): data=data.encode()
     return varint((field<<3)|2)+varint(len(data))+data
 # aapt.pb.XmlAttribute: namespace, name, value, resource id, compiled Item.
-ids={'label':0x01010001,'icon':0x01010002,'name':0x01010003,'exported':0x01010010,'configChanges':0x0101001f,'minSdkVersion':0x0101020c,'targetSdkVersion':0x01010270,'versionCode':0x0101021b,'versionName':0x0101021c,'allowBackup':0x01010280,'usesCleartextTraffic':0x010104ec}
+ids={'label':0x01010001,'icon':0x01010002,'name':0x01010003,'exported':0x01010010,'configChanges':0x0101001f,'minSdkVersion':0x0101020c,'targetSdkVersion':0x01010270,'versionCode':0x0101021b,'versionName':0x0101021c,'allowBackup':0x01010280,'usesCleartextTraffic':0x010104ec,'enableOnBackInvokedCallback':0x0101066c}
 def attr(name,val,kind='str',android=True):
     if not android: return m(2,name)+m(3,str(val))
     if kind=='str': raw=val; item=m(2,m(1,val))
@@ -33,7 +33,7 @@ def el(name,attrs=(),children=(),root=False):
 def manifest():
     intent=el('intent-filter',children=[el('action',[attr('name','android.intent.action.MAIN')]),el('category',[attr('name','android.intent.category.LAUNCHER')])])
     activity=el('activity',[attr('name',APP+'.MainActivity'),attr('exported',True,'bool'),attr('configChanges',0x480,'hex')],[intent])
-    app=el('application',[attr('label','TrailTab'),attr('icon',0x7f010000,'ref'),attr('allowBackup',False,'bool'),attr('usesCleartextTraffic',False,'bool')],[activity])
+    app=el('application',[attr('label','TrailTab'),attr('icon',0x7f010000,'ref'),attr('allowBackup',False,'bool'),attr('usesCleartextTraffic',False,'bool'),attr('enableOnBackInvokedCallback',False,'bool')],[activity])
     sdk=el('uses-sdk',[attr('minSdkVersion',23,'int'),attr('targetSdkVersion',36,'int')])
     return el('manifest',[attr('package',APP,android=False),attr('versionCode',CODE,'int'),attr('versionName',VERSION)],[sdk,app],root=True)
 def table():

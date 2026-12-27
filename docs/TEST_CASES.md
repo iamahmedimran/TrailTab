@@ -60,3 +60,8 @@ Automated coverage uses synthetic data. The scripts are executable source tests,
 | M15 | Restore backup after uninstall | Records restored from previously exported backup |
 
 Automated PDF tests use mock canvas rendering and a blank synthetic JPEG fixture; they check logic, drawing commands, pagination and bridge invocation, not visual fidelity or the Android save picker.
+
+## v1.9
+- Dropdown closed by default; open shows 120 options; Thai search returns THB; no-match search empty; selection closes panel and updates currency.
+- Back closes dropdown, then form, then prompts at home; cancel retains app; confirm invokes native exit.
+- Light/Dark/System preference persists. Manual: check contrast, system theme, Android 16 back gesture and PDF exports.
