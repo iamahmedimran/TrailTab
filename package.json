@@ -1,0 +1,10 @@
+{
+  "name": "trailtab",
+  "version": "1.7.0",
+  "private": true,
+  "description": "Offline group travel expense tracker",
+  "scripts": {
+    "test": "python scripts/run_tests.py",
+    "test:browser": "python scripts/run_tests.py --browser"
+  }
+}

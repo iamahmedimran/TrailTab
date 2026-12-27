@@ -1,0 +1,48 @@
+TRAILTAB — GOOGLE PLAY STORE LISTING DRAFT
+========================================
+App name: TrailTab
+Short description (74 characters): Track trip expenses, split costs with friends and export PDF reports.
+Category suggestion: Travel & Local
+Developer display name suggestion: Ahmed Imran Kabir
+Support email: ahmedimran@bus.uiu.ac.bd
+Package: com.trailtab.app
+Version: 1.7 (version code 8)
+Minimum Android version: 6.0 (API 23)
+Target API: 36
+Monetization suggestion: Free; no ads or in-app purchases.
+
+FULL DESCRIPTION
+Make group trips simpler with TrailTab, your offline travel expense journal.
+
+Create a trip, add your companions and record the costs of transport, accommodation, food, activities and more. Choose who actually paid, record cash, card or bank transfer, and split expenses equally or using custom amounts. View member balances and suggested settlements to see who owes whom.
+
+Key features
+• Organize multiple trips and travel companions.
+• Record expenses in your chosen trip currency.
+• Select a payer and optional payment method.
+• Automatically record the local date and time, with manual adjustments.
+• Divide expenses equally or by custom amounts.
+• Track trip budgets, member balances and settlement records.
+• View spending breakdowns and financial charts.
+• Export detailed receipts, visual reports and compact balance sheets as PDF.
+• Back up and restore records locally.
+
+TrailTab works offline, requires no account and includes no advertising or analytics. It records expenses and settlements; it does not initiate or process payments.
+
+RELEASE NOTES (en-US)
+Initial Google Play release. Track trips, manage shared expenses, record payments, view balances and export three PDF report types. Includes an in-app privacy policy.
+
+BEFORE SUBMISSION
+1. Confirm your developer account type, app category and monetization choice.
+2. Host docs/index.html at a public HTTPS URL, and enter that URL under App content > Privacy policy.
+3. Upload app_icon.png and feature_graphic.png. Capture genuine phone screenshots of the installed app (at least the number specified by Play Console); screenshots are not included in this package because an Android device/emulator was not available.
+4. Build and validate TrailTab_v1.7.aab using docs/RELEASE.md, then upload it to an internal test track; complete Play App Signing. Google Play assigns or uses an app signing key for user-facing APKs. If you want existing sideloaded installs to update in place, arrange to import the same previous app-signing key through Play App Signing; otherwise users may need to back up, uninstall and restore. Never publish the private key or share it with others.
+5. App content: no ads, all features accessible without a login, no account creation. Review the target audience, content rating, financial features declaration and Data safety form yourself. Based on the current app, records remain locally and it does not transmit user data to developer servers; user-initiated export is under user control. Verify the final app and declarations before submission.
+6. Install the Play-generated test APK; check trip creation, expense entry, splits, dates, optional payment methods, restore and PDF exports on an Android device.
+7. For newly created personal accounts subject to Google's closed-testing requirement, maintain at least 12 opted-in testers continuously for 14 days before applying for production access. Then create the production release and submit it for review.
+
+OFFICIAL HELP
+Developer account: https://support.google.com/googleplay/android-developer/answer/6112435
+Testing: https://support.google.com/googleplay/android-developer/answer/14151465
+App signing: https://developer.android.com/studio/publish/app-signing
+App content: https://support.google.com/googleplay/android-developer/answer/9859455

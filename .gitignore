@@ -1,0 +1,27 @@
+# Secrets and signing
+.local-signing/
+signing-key.pem
+signing-cert.pem
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.pfx
+.env
+.env.*
+keystore.properties
+# Generated output and caches
+dist/
+build/
+.gradle/
+.idea/
+local.properties
+*.apk
+*.aab
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+test-results/
+.DS_Store
