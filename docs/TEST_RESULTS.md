@@ -1,26 +1,24 @@
-# Verification report — 27 December 2026
+# Final beta 2 verification
 
-| Check | Result |
-|---|---|
-| test_logic.js | PASS |
-| test_methods.js | PASS |
-| test_payers.js | PASS |
-| test_receipt.js | PASS (74 itemized expenses; 20 pages in mocked renderer) |
-| test_reports.js | PASS (84 expense rows, pagination, totals, empty data) |
-| test_time.js | PASS |
-| Development APK build | PASS |
-| Independent APK verifier | PASS — v2 RSA signature, certificate key, content digest, ZIP, DEX checksum and manifest length |
-| Development AAB build | PASS — ZIP integrity and Java JAR signature verification |
-| Playwright mobile browser | BLOCKED in this environment — installed Chromium launcher had no executable; suite included for CI or local execution |
-| Official bundletool validation | NOT RUN |
-| Android phone/emulator, Play-generated APK | NOT RUN |
-| Google Play review | NOT SUBMITTED |
+Eight JavaScript suites passed on the supplied final source. Source inspection confirmed three report choices and `margin-top:8px`. Device rendering, official bundletool validation, and independent binary signature verification were not performed in this packaging session.
 
-The generated development certificate is self-signed; jarsigner emitted trust-chain and timestamp warnings. The signature verification itself succeeded. This is not official Android packaging certification, an independent security audit or evidence of Play approval.
+```text
+RUN test_logic.js
+PASS: expense totals, exact share conservation, settlement direction, persistence and restore validation, rendering functions
+RUN test_methods.js
+PASS: optional method, 3 options, edit and clear, settlement, legacy backup, validation and balances
+RUN test_payers.js
+PASS: any member can pay, payer may be excluded from split, payer filter, existing BDT values, three-decimal KWD, whole-unit VND/KRW, 120 unique currency choices, restore validation
+RUN test_receipt.js
+PASS: button, developer page, all 74 itemized expenses, multi-page output and native save bridge invocation; pages: [33m20[39m
+RUN test_reports.js
+PASS: both PDF exports, totals, grouped amounts, chart marks, 84 expense rows, repeat headers and empty trip
+RUN test_time.js
+PASS: device date/time, +06:00 timezone, auto timestamp at save, manual historic entry, settlement timestamps, old records and balance conservation
+RUN test_v18.js
+PASS: percentage allocation, rounding, invalid percentages, payment layout markup and currency search field
+RUN test_v19.js
+PASS: currency list/search/selection, back/exit logic, persisted appearance
+PASS: 8 automated suites.
 
-Re-run the tests using the README instructions. The CI workflow has been supplied but has not yet run on GitHub. Native Android UI, storage access and PDF save picker require the manual acceptance tests.
-
-## v1.9
-Eight Node regression suites passed. APK custom v2 signature and ZIP/DEX integrity checks passed; AAB JAR signature verified. Browser navigation blocked by environment policy; real Android and official Bundletool validation pending.
-
-Final Light/Dark and portrait revision: eight Node suites rerun successfully (TZ=Asia/Dhaka); APK custom verifier and AAB jarsigner passed; both packaged HTML files match source. Physical device and Bundletool not tested.
+```

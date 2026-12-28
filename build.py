@@ -161,7 +161,7 @@ def make_dex():
 def manifest():
  uri='http://schemas.android.com/apk/res/android'
  attrs={'label':0x01010001,'icon':0x01010002,'name':0x01010003,'exported':0x01010010,'configChanges':0x0101001f,'minSdkVersion':0x0101020c,'targetSdkVersion':0x01010270,'versionCode':0x0101021b,'versionName':0x0101021c,'allowBackup':0x01010280,'usesCleartextTraffic':0x010104ec,'enableOnBackInvokedCallback':0x0101066c}
- ss=list(attrs)+['android',uri,'manifest','package','com.trailtab.app','1.9','uses-sdk','application','TrailTab','activity','com.trailtab.app.MainActivity','intent-filter','action','android.intent.action.MAIN','category','android.intent.category.LAUNCHER']
+ ss=list(attrs)+['android',uri,'manifest','package','com.trailtab.app','1.10','uses-sdk','application','TrailTab','activity','com.trailtab.app.MainActivity','intent-filter','action','android.intent.action.MAIN','category','android.intent.category.LAUNCHER']
  idx={s:i for i,s in enumerate(ss)};nil=0xffffffff
  def ix(s):return nil if s is None else idx[s]
  def chunk(t,hs,body):return S.pack('<HHI',t,hs,8+len(body))+body
@@ -177,7 +177,7 @@ def manifest():
   return pack(ix(ns),ix(name),ix(val) if typ==3 else nil)+S.pack('<HBBI',8,0,typ,ix(val) if typ==3 else val)
  def st(tag,aa=[]):return node(0x102,pack(nil,ix(tag))+S.pack('<HHHHHH',20,20,len(aa),0,0,0)+b''.join(aa))
  def en(tag):return node(0x103,pack(nil,ix(tag)))
- body=sp+rm+ns(0x100)+st('manifest',[att('package',3,'com.trailtab.app',None),att('versionCode',16,10),att('versionName',3,'1.9')])+st('uses-sdk',[att('minSdkVersion',16,23),att('targetSdkVersion',16,36)])+en('uses-sdk')+st('application',[att('label',3,'TrailTab'),att('icon',1,0x7f010000),att('allowBackup',18,0),att('usesCleartextTraffic',18,0),att('enableOnBackInvokedCallback',18,0)])+st('activity',[att('name',3,'com.trailtab.app.MainActivity'),att('exported',18,0xffffffff),att('configChanges',17,0x480)])+st('intent-filter')+st('action',[att('name',3,'android.intent.action.MAIN')])+en('action')+st('category',[att('name',3,'android.intent.category.LAUNCHER')])+en('category')+en('intent-filter')+en('activity')+en('application')+en('manifest')+ns(0x101)
+ body=sp+rm+ns(0x100)+st('manifest',[att('package',3,'com.trailtab.app',None),att('versionCode',16,11),att('versionName',3,'1.10')])+st('uses-sdk',[att('minSdkVersion',16,23),att('targetSdkVersion',16,36)])+en('uses-sdk')+st('application',[att('label',3,'TrailTab'),att('icon',1,0x7f010000),att('allowBackup',18,0),att('usesCleartextTraffic',18,0),att('enableOnBackInvokedCallback',18,0)])+st('activity',[att('name',3,'com.trailtab.app.MainActivity'),att('exported',18,0xffffffff),att('configChanges',17,0x480)])+st('intent-filter')+st('action',[att('name',3,'android.intent.action.MAIN')])+en('action')+st('category',[att('name',3,'android.intent.category.LAUNCHER')])+en('category')+en('intent-filter')+en('activity')+en('application')+en('manifest')+ns(0x101)
  return chunk(3,8,body)
 def resource_table():
  def ch(t,hs,body):return S.pack('<HHI',t,hs,len(body)+8)+body

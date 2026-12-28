@@ -9,8 +9,11 @@ const ctx={console,Date,Math,JSON,Uint8Array,atob,btoa,setTimeout:()=>0,clearTim
 vm.createContext(ctx);vm.runInContext(src,ctx);let run=s=>vm.runInContext(s,ctx);
 
 run('demo()');
-assert(els.main.innerHTML.includes('Download visual report (PDF)'));
-assert(els.main.innerHTML.includes('Download overall balance sheet (PDF)'));
+assert.equal((els.main.innerHTML.match(/Download PDF/g)||[]).length,1);
+assert(run('completePages(tget(),{}).pages.length')>=2);
+assert(drawn.includes('01  /  Itemized expenses'));assert(drawn.includes('Net member balances'));assert(drawn.includes('Spending by category'));drawn.length=0;pageLog.length=0;
+assert(els.main.innerHTML.includes('Download PDF'));
+assert(els.main.innerHTML.includes('Download PDF'));
 run('tget().expenses[0].paymentMethod="Cash";tget().expenses[1].paymentMethod="Card"');
 run('tget().expenses[2].date="2026-12-20";tget().expenses[3].date="2026-12-21";');
 run('tget().settlements.push({id:uid(),from:tget().people[1].id,to:tget().people[0].id,amount:10000,paymentMethod:"Bank transfer",...deviceStamp()})');
@@ -22,7 +25,7 @@ assert.equal(run('sum(reportData(tget()).members.map(d=>d.share))'),2085000);
 assert.equal(run('sum(reportData(tget()).members.map(d=>d.balance))'),0);
 run('reportPages(tget(),{},"visual")');
 for(let h of ['VISUAL SPENDING REPORT','Spending by category','Payment methods','Spending over time','Paid versus expense share','Net member balances','Suggested settlements'])assert(drawn.includes(h),h);
-assert(drawn.includes('Budget performance'));
+assert(drawn.includes('Budget performance'));assert(drawn.includes('Statistical overview'));assert(drawn.includes('Largest expenses and concentration'));assert(drawn.includes('Expense size distribution'));assert(els.main.innerHTML.includes('Overall Balance Sheet'));
 assert(pageLog.some(p=>p.some(c=>c[0]==='rect'&&c[4]===13&&c[3]>0)));
 fs.writeFileSync(path.join(resultDir,'trailtab-visual-draw.json'),JSON.stringify(pageLog));
 drawn.length=0;pageLog.length=0;

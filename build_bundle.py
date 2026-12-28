@@ -3,8 +3,8 @@ import pathlib, zipfile, subprocess, tempfile, secrets, os, sys
 import build
 P=pathlib.Path(__file__).resolve().parent
 APP='com.trailtab.app'
-VERSION='1.9'
-CODE=10
+VERSION='1.10'
+CODE=11
 URI='http://schemas.android.com/apk/res/android'
 
 def varint(n):
