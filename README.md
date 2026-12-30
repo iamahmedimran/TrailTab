@@ -94,7 +94,7 @@ Assistant Professor, United International University, Bangladesh
 Email: [ahmedimran@bus.uiu.ac.bd](mailto:ahmedimran@bus.uiu.ac.bd)  
 Phone: +880 1680 085443
 
-[Privacy policy](docs/index.html) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contribution guidelines](CONTRIBUTING.md)
+[Privacy policy](https://iamahmedimran.github.io/TrailTab/privacy.html) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contribution guidelines](CONTRIBUTING.md)
 
 ## Rights
 
