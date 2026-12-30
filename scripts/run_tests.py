@@ -11,5 +11,9 @@ for p in tests:
  print('RUN',p.name,flush=True)
  subprocess.run(['node',str(p)],cwd=root,env=env,check=True)
 if args.browser:
- subprocess.run([sys.executable,str(root/'tests/test_browser.py')],cwd=root,env=env,check=True)
-print(f'PASS: {len(tests)+int(args.browser)} automated suites.')
+ browser=sorted((root/'tests').glob('test_*browser.py'))
+ for p in browser:
+  print('RUN',p.name,flush=True)
+  subprocess.run([sys.executable,str(p)],cwd=root,env=env,check=True)
+ tests+=browser
+print(f'PASS: {len(tests)} automated suites.')

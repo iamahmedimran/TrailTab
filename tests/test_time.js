@@ -9,9 +9,12 @@ assert.equal(run('deviceStamp().date'),'2027-01-22');assert.equal(run('deviceSta
 run('demo()');let members=run('tget().people.map(p=>p.id)');
 run('expenseForm()');assert(els.sheet.innerHTML.includes('id="ePayt" type="time" step="1" value="14:30:45"'));
 now+=65000;set('et','Timed expense');set('ea','100.25');set('ep',members[1]);set('ec','Food');set('em','equal');checked=members;
-run("saveExpense('')");assert.equal(run('tget().expenses.at(-1).time'),'14:31:50');assert.equal(run('tget().expenses.at(-1).utcOffset'),'+06:00');assert(els.main.innerHTML.includes('14:31:50 (UTC+06:00)'));
+run("saveExpense('')");assert.equal(run('tget().expenses.at(-1).time'),'14:31:50');assert.equal(run('tget().expenses.at(-1).utcOffset'),'+06:00');assert(els.main.innerHTML.includes(', 2:31&nbsp;PM'));
 let eid=run('tget().expenses.at(-1).id');run('expenseForm("'+eid+'")');set('ePayd','2027-01-20');set('ePayt','09:15');run('paymentAuto=false');run('saveExpense("'+eid+'")');assert.equal(run('tget().expenses.at(-1).time'),'09:15:00');assert.equal(run('tget().expenses.at(-1).date'),'2027-01-20');
-run('settleForm()');set('sf',members[0]);set('st',members[1]);set('sa','4.50');now+=3000;run('saveSettlement()');assert.equal(run('tget().settlements[0].time'),'14:31:53');assert(els.main.innerHTML.includes('14:31:53 (UTC+06:00)'));
+run('settleForm()');set('sf',members[0]);set('st',members[1]);set('sa','4.50');now+=3000;run('saveSettlement()');assert.equal(run('tget().settlements[0].time'),'14:31:53');assert(els.main.innerHTML.includes(', 2:31&nbsp;PM'));
+assert.equal(run("niceTime('00:05')+niceTime('12:00:00')+niceTime('23:59:59')"),'12:05 AM12:00 PM11:59 PM');assert.equal(run("niceDate('2026-12-30')+'|'+niceDate('')+'|'+niceDate('2026-13-01')"),'Dec 30, 2026||2026-13-01');
+assert.equal(run("paymentShort({date:today().slice(0,4)+'-12-30',time:'18:28:58',utcOffset:'+06:00',paymentMethod:'Cash'})"),'Dec 30, 6:28 PM (Cash)');assert.equal(run("paymentShort({date:'2019-01-05',time:''})"),'Jan 5, 2019');assert.equal(run("paymentLabel({date:'2026-12-30',time:'18:28:58',utcOffset:'+06:00'})"),'Dec 30, 2026, 6:28 PM (UTC+06:00)');
+assert.equal(run("count(1,'record')+count(0,'record')+count(1,'person','people')+count(3,'person','people')"),'1 record0 records1 person3 people');
 run('delete tget().expenses[0].time;delete tget().expenses[0].utcOffset;');assert(run('paymentLabel(tget().expenses[0])').includes('Time not recorded'));assert.equal(run('validate(state)'),true);
 assert.equal(run('sum(Object.values(totals(tget())))'),0);
 console.log('PASS: device date/time, +06:00 timezone, auto timestamp at save, manual historic entry, settlement timestamps, old records and balance conservation');

@@ -1,34 +1,29 @@
-# GitHub publishing procedure — TrailTab v1.10 Beta 2
+# TrailTab v1.12 — Final 3D release candidate
 
-## 1. Update existing repository
-Extract TrailTab_GitHub_Source_Final.zip. Do not upload the ZIP itself to the source tree.
-Recommended on Windows with Git installed: clone your existing repository, copy the extracted files into the clone (including hidden .github and .gitignore), then run:
+## Update the repository using GitHub Desktop
+Extract the repository ZIP to a temporary folder. Open your existing TrailTab repository in GitHub Desktop. Copy the extracted source files into its root (including hidden .github and .gitignore), replacing matching files; never delete the repository's .git directory or unrelated files.
 
-```powershell
-git clone https://github.com/iamahmedimran/TrailTab.git
-cd TrailTab
-# Copy extracted source files here before running the following commands.
-git status
-git add -A
-git diff --cached --stat
-git commit -m "Finalize v1.10 beta 2 report selector and analytics"
-git push origin main
+Commit summary:
+```text
+Release v1.12: final 3D animations, crash recovery and Play code 14
 ```
+Commit and Push origin. Check Actions for CI results.
 
-Alternatively upload extracted files at https://github.com/iamahmedimran/TrailTab/upload/main preserving paths; Git is safer for hidden files. Do not delete unrelated existing files. Check Actions for CI results.
-
-## 2. Create release
+## Create the GitHub version release
 Open https://github.com/iamahmedimran/TrailTab/releases/new
-- Tag: v1.10.0-beta.2 (if already published, use a new unused tag such as v1.10.0-beta.3; do not silently overwrite).
-- Target: main, after source commit.
-- Title: TrailTab v1.10 Beta 2 — Advanced Reports
-- Paste RELEASE_NOTES.md into description.
-- Attach APK, AAB and SHA256SUMS.txt individually from release-assets.
-- Check Set as a pre-release. Save draft until device testing is complete, then publish.
+- Tag: v1.12.0 (only if unused).
+- Target: updated main commit.
+- Title: TrailTab v1.12 — Final 3D Release Candidate
+- Paste RELEASE_V1.12.md into the description.
+- Upload the individual test APK, developer unsigned AAB (clearly labeled), release notes and SHA256SUMS.txt from the release package if desired.
+- Keep as a pre-release until real-device testing and official Bundletool validation are satisfactory.
 
-## 3. Privacy policy
-If not already enabled, Settings > Pages > Deploy from a branch > main > /docs > Save.
-Expected URL: https://iamahmedimran.github.io/TrailTab/ (verify after deployment).
+## Update Google Play
+Keep the same package and registered upload key. Proposed code 14 is higher than previously prepared code 13; confirm that 14 is unused in App Bundle Explorer. If not, increment the version code in release_config.py and rebuild.
+```bash
+python build_bundle.py --unsigned dist/TrailTab_v1.12_Code14_UNSIGNED.aab
+```
+Use the Play update package's signing and validation instructions. Never upload the test APK or its certificate in place of the existing upload key. Keep the same closed testing track, testers and countries; create/replace the release draft and upload the signed AAB. Do not stop the test to update its bundle.
 
-## 4. Validation
-Back up trips before installing. Different signing certificates prevent in-place updates. Test all three PDF reports, 8 px spacing in both themes, companion removal and backup/restore. Validate AAB with official bundletool before Play submission. Never upload private signing keys. The version code is unchanged (11); a later Play upload may require a higher code.
+## Store listing and privacy
+See docs/store/PLAY_STORE_UPDATE.md for exact navigation. Deploy the updated docs directory through GitHub Pages (main / docs), and verify the live HTTPS privacy URL. Review data safety and policies against the actual delivered app, particularly local optional crash diagnostics and user-chosen receipt photos. Capture real screenshots of the current application. See TEST_RESULTS.md for local checks and pending tests.

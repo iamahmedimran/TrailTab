@@ -43,7 +43,7 @@ Automated coverage uses synthetic data. The scripts are executable source tests,
 
 | ID | Scenario | Pass criteria |
 |---|---|---|
-| M01 | Install on API 23 and API 36, launch offline | App launches, no crash; layout respects system bars |
+| M01 | Install on API 21, API 23 and API 36, launch offline | App launches, no crash; layout respects system bars |
 | M02 | Create multiple trips / add and edit members | Correct data and isolation per trip |
 | M03 | Equal/custom split, payer other than self, invalid amount | Correct balances and actionable validation |
 | M04 | Timezone change and historical date | Accurate device-local time and stored offset |
@@ -65,3 +65,9 @@ Automated PDF tests use mock canvas rendering and a blank synthetic JPEG fixture
 - Dropdown closed by default; open shows 120 options; Thai search returns THB; no-match search empty; selection closes panel and updates currency.
 - Back closes dropdown, then form, then prompts at home; cancel retains app; confirm invokes native exit.
 - Light/Dark/System preference persists. Manual: check contrast, system theme, Android 16 back gesture and PDF exports.
+
+## Final build manual additions
+
+- Test baked 3D frames, motion/still fallback, older WebView message, soft keyboard resizing, high font scaling and low-memory startup.
+- Simulate a WebView renderer exit; check data retained and page reopens; ensure crash details appear locally and sharing happens only by explicit user choice.
+- Test high-resolution camera photos, multi-selection, HEIC, picker cancellation, evidence PDFs, backup and old data migration on real Android devices.
